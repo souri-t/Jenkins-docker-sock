@@ -1,6 +1,6 @@
 # Jenkins Container
 
-Plain Jenkins setup with Docker Compose.
+Jenkins setup with Docker Compose.
 
 ## Start
 
@@ -20,6 +20,23 @@ After startup, open:
 
 ```text
 http://localhost:28080
+```
+
+## Use Docker In Jenkins Container
+
+This setup mounts the host Docker socket into the Jenkins container and
+installs the Docker CLI in the image.
+
+Check that Docker is available inside the container:
+
+```bash
+docker compose exec jenkins docker version
+```
+
+Check that Docker Compose is also available inside the container:
+
+```bash
+docker compose exec jenkins docker compose version
 ```
 
 ## Initial admin password
