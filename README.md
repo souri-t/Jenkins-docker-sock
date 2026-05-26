@@ -27,6 +27,10 @@ http://localhost:28080
 This setup mounts the host Docker socket into the Jenkins container and
 installs the Docker CLI in the image.
 
+Jenkins workspaces are stored in `./jenkins-workspace` and mounted at the
+same absolute path inside Jenkins. This lets containers started from Jenkins
+jobs resolve relative bind mounts such as `./workspace:/workspace`.
+
 Check that Docker is available inside the container:
 
 ```bash
